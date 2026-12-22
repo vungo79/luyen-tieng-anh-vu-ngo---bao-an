@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Lộ trình Tiếng Anh Giao tiếp Gia đình cho thầy Vũ Ngô</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Be Vietnam Pro', sans-serif;
+      --font-body: 'DM Sans', 'Be Vietnam Pro', sans-serif;
+      --font-label: 'DM Sans', 'Be Vietnam Pro', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 6px 20px rgb(194 32 127 / 0.16);
+      --shadow-pink-deep: 0 12px 30px rgb(194 32 127 / 0.28);
+      --shadow-grape: 0 6px 20px rgb(124 82 170 / 0.16);
+      --shadow-sky: 0 6px 20px rgb(0 150 204 / 0.16);
+      --shadow-3d-slab: 0 6px 0 rgb(220 200 224 / 0.85), 0 14px 28px rgb(194 32 127 / 0.16);
+      --shadow-3d-pink-btn: 0 4px 0 #8d135b, 0 8px 18px rgb(194 32 127 / 0.28);
+      --shadow-3d-grape-btn: 0 4px 0 #593582, 0 8px 18px rgb(124 82 170 / 0.26);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Semantic & shared tokens */
+      --positive: #15803d;
+      --positive-bg: #e7f6ec;
+      --warning: #b45309;
+      --warning-bg: #fef3e2;
+      --pink-tint-bg: #fdecf7;
+      --grape-tint-bg: #f3edf9;
+      --sky-tint-bg: #e6f6fc;
+      --focus: #c2207f;
+
+      /* Type scale (Focused Tool + approachable clarity) */
+      --display-size: clamp(2rem, 1.4rem + 2.2vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.975rem, 0.94rem + 0.15vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-sm) 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .lead-copy {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Quick jump pills */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-3d-pink-btn);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-3d-grape-btn);
+    }
+
+    .btn-soft {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-soft:hover {
+      background: var(--pink-tint-bg);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chip:hover { transform: var(--pop-scale); }
+    .chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .chip.secondary-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Tactile 3D Sticker Cards */
+    .sticker-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-3d-slab);
+    }
+    .sticker-card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .sticker-card.shadow-grape { box-shadow: var(--shadow-grape); }
+
+    /* Hero asymmetric 3D bento */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .stage-3d-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-3d-slab);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .stage-3d-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 380px;
+      border-radius: var(--rounded);
+      background: var(--pink-tint-bg);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .stage-3d-viewport:active { cursor: grabbing; }
+
+    .stage-3d-hud-top {
+      position: absolute;
+      top: var(--space-md);
+      left: var(--space-md);
+      right: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+    .stage-3d-hud-top > * { pointer-events: auto; }
+
+    .stage-hint-pill {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-pink);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stage-station-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .hero-status-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+    .progress-fill.pink-fill { background: var(--data-1); }
+    .progress-fill.grape-fill { background: var(--data-2); }
+    .progress-fill.sky-fill { background: var(--data-3); }
+    .progress-fill.tangerine-fill { background: var(--data-4); }
+
+    .active-station-callout {
+      background: var(--pink-tint-bg);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Filter Toolbar */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* 3D Flip Flashcard Grid */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .flip-card-wrap {
+      perspective: 1100px;
+      min-height: 290px;
+      container-type: inline-size;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-bounce);
+      cursor: pointer;
+    }
+    .flip-card-wrap.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .flip-card-wrap:nth-child(3n+1) .flip-face { box-shadow: var(--shadow-pink); }
+    .flip-card-wrap:nth-child(3n+2) .flip-face { box-shadow: var(--shadow-sky); }
+    .flip-card-wrap:nth-child(3n+3) .flip-face { box-shadow: var(--shadow-grape); }
+
+    .flip-card-wrap:hover .flip-face-front {
+      transform: translateY(-2px);
+    }
+
+    .flip-face-back {
+      transform: rotateY(180deg);
+      background: var(--pink-tint-bg);
+    }
+
+    .flip-card-wrap.is-mastered .flip-face-front {
+      background: var(--positive-bg);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .theme-pill.mastered-badge {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .phrase-en {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+
+    .phrase-ipa-box {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .phrase-vi {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .phrase-tip {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .card-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .flip-cue {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* IPA Studio Section */
+    .ipa-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .ipa-selector-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .ipa-sound-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      min-height: 76px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .ipa-sound-btn:hover { transform: var(--pop-scale); }
+    .ipa-sound-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .ipa-sound-btn .ipa-sym {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .ipa-sound-btn .ipa-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .ipa-detail-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .ipa-big-badge {
+      font-family: var(--font-mono);
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--pink-tint-bg);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-md);
+      align-self: flex-start;
+    }
+
+    .ipa-examples-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .ipa-example-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Role-Play Section */
+    .roleplay-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .roleplay-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .dialogue-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .dialogue-bubble {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 82%;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      background: var(--surface-container-low);
+    }
+    .dialogue-bubble.is-dad {
+      align-self: flex-start;
+      background: var(--pink-tint-bg);
+    }
+    .dialogue-bubble.is-daughter {
+      align-self: flex-end;
+      background: var(--grape-tint-bg);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .speaker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .speaker-badge.dad { color: var(--primary); }
+    .speaker-badge.daughter { color: var(--secondary); }
+
+    .dialogue-en {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .dialogue-en.is-masked {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Routine Tracker Section */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timer-well {
+      background: var(--pink-tint-bg);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .checklist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      cursor: pointer;
+      min-height: 54px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover { background: var(--surface-container-high); }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .theme-progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .theme-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .theme-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .log-feed {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .log-entry {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      text-align: left;
+    }
+
+    .inline-feedback {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+
+    /* Pedagogy Cards */
+    .advice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .advice-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .advice-card:nth-child(3n+1) { box-shadow: var(--shadow-pink); }
+    .advice-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .advice-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .advice-icon-pill {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background: var(--pink-tint-bg);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .advice-card:nth-child(3n+2) .advice-icon-pill {
+      background: var(--sky-tint-bg);
+      color: var(--secondary);
+    }
+    .advice-card:nth-child(3n+3) .advice-icon-pill {
+      background: var(--grape-tint-bg);
+      color: var(--secondary);
+    }
+
+    .sr-preview-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .sr-pill {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 920px) {
+      .hero-bento,
+      .ipa-studio-grid,
+      .tracker-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .stage-3d-viewport {
+        min-height: 290px;
+        height: 300px;
+      }
+      .ipa-selector-list {
+        grid-template-columns: 1fr;
+      }
+      .dialogue-bubble {
+        max-width: 96%;
+      }
+      .roleplay-box, .ipa-detail-card, .advice-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER & 3D HERO STAGE -->
+    <header>
+      <span class="kicker">
+        <i data-lucide="heart-handshake" aria-hidden="true"></i>
+        Lộ trình gia đình · Thầy Vũ Ngô &amp; Bé Ngô Bảo An
+      </span>
+      <h1 class="display">
+        Bắt đầu lại ở tuổi 47, nói tiếng Anh <em>tự nhiên</em> cùng con
+      </h1>
+      <p class="lead-copy">
+        Không giáo trình hàn lâm, không áp lực ngữ pháp. Chỉ 15–20 phút mỗi ngày với 30 mẫu câu sinh hoạt ấm áp và phát âm IPA cốt lõi để bố đồng hành cùng bé Bảo An ngay tại nhà.
+      </p>
+
+      <nav class="quick-nav" aria-label="Điều hướng nhanh">
+        <button type="button" class="btn btn-primary" onclick="scrollToSection('sec-phrases')">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          30 Thẻ câu 3D
+        </button>
+        <button type="button" class="btn btn-soft" onclick="scrollToSection('sec-ipa')">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          Phát âm IPA cơ bản
+        </button>
+        <button type="button" class="btn btn-soft" onclick="scrollToSection('sec-roleplay')">
+          <i data-lucide="messages-square" aria-hidden="true"></i>
+          Đóng vai Bố &amp; Con
+        </button>
+        <button type="button" class="btn btn-soft" onclick="scrollToSection('sec-tracker')">
+          <i data-lucide="calendar-check" aria-hidden="true"></i>
+          Nhịp học 15–20 phút
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero-bento" aria-label="Ngôi nhà tiếng Anh 3D và tiến độ hiện tại">
+      <div class="stage-3d-card">
+        <div id="three-stage" class="stage-3d-viewport" role="region" aria-label="Mô hình 3D ngôi nhà tiếng Anh gia đình">
+          <div class="stage-3d-hud-top">
+            <span class="stage-hint-pill">
+              <i data-lucide="move-3d" aria-hidden="true"></i>
+              Kéo để xoay 360° · Bấm vào khối 3D để chọn chủ đề
+            </span>
+            <button type="button" class="btn btn-soft btn-sm" onclick="resetCamera3D()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              Góc nhìn chuẩn
+            </button>
+          </div>
+          <canvas id="home-3d-canvas" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="stage-station-bar" role="group" aria-label="Chọn nhanh chủ đề trên mô hình 3D">
+          <button type="button" class="chip active" data-station="0" onclick="focusStation(0)">1. Buổi sáng</button>
+          <button type="button" class="chip" data-station="1" onclick="focusStation(1)">2. Bữa ăn</button>
+          <button type="button" class="chip" data-station="2" onclick="focusStation(2)">3. Học &amp; Chơi</button>
+          <button type="button" class="chip" data-station="3" onclick="focusStation(3)">4. Khen ngợi</button>
+          <button type="button" class="chip" data-station="4" onclick="focusStation(4)">5. Buổi tối</button>
+        </div>
+      </div>
+
+      <aside class="hero-status-card" aria-label="Tóm tắt tiến độ học tập">
+        <div>
+          <span class="stat-label">Tiến độ kho 30 mẫu câu</span>
+          <div class="stat-row" style="margin-top: var(--space-sm);">
+            <div class="stat-well">
+              <span class="stat-label">Đã thuộc</span>
+              <span id="hero-mastered-count" class="stat-value">0 / 30</span>
+            </div>
+            <div class="stat-well">
+              <span class="stat-label">Buổi đã học</span>
+              <span id="hero-sessions-count" class="stat-value">0</span>
+            </div>
+          </div>
+          <div style="margin-top: var(--space-md);">
+            <div class="progress-track" aria-label="Thanh tiến độ thuộc mẫu câu">
+              <div id="hero-progress-fill" class="progress-fill pink-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-station-callout" id="station-callout">
+          <span class="stat-label" id="callout-theme-label">Trạm 3D đang chọn · Buổi sáng</span>
+          <strong id="callout-phrase-en" style="font-size: 1.2rem; color: var(--on-surface);">Wake up, sweetie! Time to get up!</strong>
+          <span id="callout-phrase-ipa" style="font-family: var(--font-mono); color: var(--primary); font-weight: 700;">/weɪk ʌp ˈswiːti | taɪm tuː ɡet ʌp/</span>
+          <span id="callout-phrase-vi" style="color: var(--on-surface-variant);">Dậy nào con yêu! Đến giờ thức dậy rồi!</span>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="speakActiveStationPhrase()">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              Nghe phát âm mẫu
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="jumpToActiveThemeCards()">
+              Xem 6 câu chủ đề này
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECTION 1: 30 PHRASE CARDS -->
+    <section id="sec-phrases" aria-labelledby="heading-phrases">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-phrases" class="section-title">Kho <em>30 mẫu câu</em> sinh hoạt hàng ngày</h2>
+          <p class="section-sub">Chạm vào từng thẻ 3D để lật xem phiên âm IPA, mẹo nối âm và nghĩa tiếng Việt. Bấm nút loa để nghe đọc chậm rõ ràng.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" id="flip-all-btn" onclick="toggleFlipAllCards()">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          Lật tất cả thẻ
+        </button>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-row">
+          <div class="chip-group" role="group" aria-label="Lọc theo 5 chủ đề sinh hoạt">
+            <button type="button" class="chip active" data-theme-filter="all" onclick="setThemeFilter('all')">Tất cả (30)</button>
+            <button type="button" class="chip" data-theme-filter="morning" onclick="setThemeFilter('morning')">1. Buổi sáng (6)</button>
+            <button type="button" class="chip" data-theme-filter="meal" onclick="setThemeFilter('meal')">2. Bữa ăn (6)</button>
+            <button type="button" class="chip" data-theme-filter="play" onclick="setThemeFilter('play')">3. Học &amp; Chơi (6)</button>
+            <button type="button" class="chip" data-theme-filter="praise" onclick="setThemeFilter('praise')">4. Khen ngợi (6)</button>
+            <button type="button" class="chip" data-theme-filter="evening" onclick="setThemeFilter('evening')">5. Buổi tối (6)</button>
+          </div>
+
+          <div class="chip-group" role="group" aria-label="Lọc theo trạng thái thuộc">
+            <button type="button" class="chip secondary-active" data-status-filter="all" onclick="setStatusFilter('all')">Mọi trạng thái</button>
+            <button type="button" class="chip" data-status-filter="todo" onclick="setStatusFilter('todo')">Chưa thuộc</button>
+            <button type="button" class="chip" data-status-filter="done" onclick="setStatusFilter('done')">Đã thuộc</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="phrase-grid" class="phrase-grid"></div>
+    </section>
+
+    <!-- SECTION 2: IPA SOUND STUDIO -->
+    <section id="sec-ipa" aria-labelledby="heading-ipa">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-ipa" class="section-title">Chuẩn hóa phát âm <em>IPA</em> cốt lõi</h2>
+          <p class="section-sub">Người học ở tuổi 47 không cần học thuộc 44 ký hiệu hàn lâm cùng lúc. Chỉ cần làm chủ 8 âm dễ nhầm nhất dưới đây là thầy Vũ đã có thể phát âm tự tin và sửa âm cho Bảo An.</p>
+        </div>
+      </div>
+
+      <div class="ipa-studio-grid">
+        <div class="ipa-selector-list" id="ipa-selector-list" role="group" aria-label="Chọn âm IPA cần luyện"></div>
+        <div class="ipa-detail-card" id="ipa-detail-card"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ROLE-PLAY PRACTICE -->
+    <section id="sec-roleplay" aria-labelledby="heading-roleplay">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-roleplay" class="section-title">Phòng <em>đóng vai</em> cùng bé Bảo An</h2>
+          <p class="section-sub">Chọn tình huống trong ngày, chọn vai Bố (thầy Vũ) hoặc Bé Bảo An và bật chế độ thử trí nhớ để luyện phản xạ nói thành tiếng.</p>
+        </div>
+      </div>
+
+      <div class="roleplay-box">
+        <div class="roleplay-controls">
+          <div class="control-group" style="flex: 1 1 280px;">
+            <span class="control-label">Chọn kịch bản sinh hoạt</span>
+            <div class="chip-group" id="rp-scenario-pills">
+              <button type="button" class="chip active" data-rp="0" onclick="selectRoleplayScenario(0)">1. Buổi sáng</button>
+              <button type="button" class="chip" data-rp="1" onclick="selectRoleplayScenario(1)">2. Bữa ăn</button>
+              <button type="button" class="chip" data-rp="2" onclick="selectRoleplayScenario(2)">3. Đọc sách &amp; Chơi</button>
+              <button type="button" class="chip" data-rp="3" onclick="selectRoleplayScenario(3)">4. Khen ngợi</button>
+              <button type="button" class="chip" data-rp="4" onclick="selectRoleplayScenario(4)">5. Đi ngủ</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Vai bạn luyện nói</span>
+            <div class="chip-group" id="rp-role-pills">
+              <button type="button" class="chip secondary-active" data-role="dad" onclick="selectRoleplayRole('dad')">Vai Bố (Thầy Vũ)</button>
+              <button type="button" class="chip" data-role="daughter" onclick="selectRoleplayRole('daughter')">Vai Bảo An</button>
+              <button type="button" class="chip" data-role="both" onclick="selectRoleplayRole('both')">Xem cả hai</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Thử thách phản xạ</span>
+            <button type="button" id="rp-mask-btn" class="btn btn-soft btn-sm" onclick="toggleRoleplayMask()">
+              <i data-lucide="eye-off" aria-hidden="true"></i>
+              Che tiếng Anh để tự nhớ
+            </button>
+          </div>
+        </div>
+
+        <div id="rp-dialogue-stream" class="dialogue-stream"></div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="playFullRoleplay()">
+            <i data-lucide="play" aria-hidden="true"></i>
+            Nghe toàn bộ hội thoại mẫu
+          </button>
+          <span id="rp-status-msg" class="inline-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DAILY ROUTINE TRACKER (15-20 MIN/DAY) -->
+    <section id="sec-tracker" aria-labelledby="heading-tracker">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-tracker" class="section-title">Nhịp học <em>15–20 phút</em> mỗi ngày</h2>
+          <p class="section-sub">Duy trì đều đặn ngắn gọn giúp não bộ ngấm tự nhiên mà không mệt mỏi sau giờ dạy học trên lớp.</p>
+        </div>
+      </div>
+
+      <div class="tracker-grid">
+        <div class="sticker-card">
+          <div class="timer-well">
+            <div>
+              <span class="stat-label">Đồng hồ phiên học hôm nay</span>
+              <div id="timer-display" class="timer-readout">15:00</div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="chip active" id="preset-15" onclick="setTimerPreset(15)">15 phút</button>
+              <button type="button" class="chip" id="preset-20" onclick="setTimerPreset(20)">20 phút</button>
+              <button type="button" class="btn btn-primary btn-sm" id="timer-toggle-btn" onclick="toggleTimer()">
+                <i data-lucide="play" aria-hidden="true"></i>
+                Bắt đầu
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="resetTimer()">Đặt lại</button>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-lg);">
+            <span class="stat-label" style="margin-bottom: var(--space-sm);">3 bước hoàn thành ngày hôm nay</span>
+            <div class="checklist-stack">
+              <label class="check-item">
+                <input type="checkbox" id="chk-step-1" onchange="toggleRoutineStep(0, this.checked)">
+                <div>
+                  <strong>5 phút · Ôn câu cũ &amp; chỉnh âm IPA</strong>
+                  <div class="phrase-tip">Nghe và đọc to lại 3–5 thẻ câu đã đánh dấu từ hôm trước.</div>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-step-2" onchange="toggleRoutineStep(1, this.checked)">
+                <div>
+                  <strong>7 phút · Đóng vai 1 tình huống gia đình</strong>
+                  <div class="phrase-tip">Đứng trước gương hoặc bật chế độ Đóng vai để nói trôi chảy không nhìn chữ.</div>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-step-3" onchange="toggleRoutineStep(2, this.checked)">
+                <div>
+                  <strong>5 phút · Thực chiến với bé Bảo An</strong>
+                  <div class="phrase-tip">Dùng ít nhất 2 câu trong bữa ăn, giờ chơi hoặc trước lúc đi ngủ tối nay.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-top: var(--space-lg);">
+            <label for="daily-note-input" class="control-label">Ghi chú kỷ niệm hôm nay cùng Bảo An</label>
+            <input type="text" id="daily-note-input" class="text-input" placeholder="Ví dụ: Hôm nay con đáp lại Give me five rất hào hứng">
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="logTodaySession()">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              Lưu buổi học hôm nay
+            </button>
+            <span id="tracker-feedback" class="inline-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="sticker-card shadow-sky" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div>
+            <span class="stat-label" style="margin-bottom: var(--space-sm);">Độ thuộc từng chủ đề (Lollipop Progress)</span>
+            <div id="theme-progress-bars" class="theme-progress-list"></div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="stat-label">Nhật ký các buổi đã hoàn thành</span>
+              <span id="total-sessions-badge" class="theme-pill">0 buổi</span>
+            </div>
+            <div id="log-feed" class="log-feed"></div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-soft btn-sm" onclick="exportProgressCsv()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Xuất nhật ký (.csv)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-all-btn" onclick="handleResetProgress(this)">
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+              Xóa dữ liệu để học lại
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PEDAGOGICAL ADVICE -->
+    <section id="sec-advice" aria-labelledby="heading-advice">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-advice" class="section-title">Góc <em>lời khuyên</em> từ nhà sư phạm</h2>
+          <p class="section-sub">Dành riêng cho một người thầy giáo môn Công nghệ ở tuổi 47 bắt đầu hành trình song ngữ cùng con gái nhỏ.</p>
+        </div>
+      </div>
+
+      <div class="advice-grid">
+        <article class="advice-card">
+          <div class="advice-icon-pill">
+            <i data-lucide="repeat" aria-hidden="true"></i>
+          </div>
+          <h3 style="margin: 0; font-size: 1.25rem;">1. Nguyên tắc Spaced Repetition (Lặp lại ngắt quãng)</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Não bộ người trưởng thành ghi nhớ sâu nhất khi gặp lại mẫu câu đúng thời điểm sắp quên: <strong>Ngày 1 → Ngày 3 → Ngày 7</strong>. Mỗi ngày chỉ cần nạp 2–3 câu mới và dành 5 phút đầu giờ ôn lại các câu đã học.
+          </p>
+          <div>
+            <span class="stat-label" style="margin-bottom: var(--space-xs);">Câu gợi ý ôn lại ngay lúc này:</span>
+            <div id="sr-review-pills" class="sr-preview-pills"></div>
+          </div>
+        </article>
+
+        <article class="advice-card">
+          <div class="advice-icon-pill">
+            <i data-lucide="zap" aria-hidden="true"></i>
+          </div>
+          <h3 style="margin: 0; font-size: 1.25rem;">2. Phản xạ trực tiếp — Không dịch nhẩm trong đầu</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Thay vì nghĩ <em>"Đánh răng là brush your teeth"</em>, hãy gắn âm thanh trực tiếp vào hành động: hễ cầm bàn chải lên là bật ra <strong>"Brush your teeth!"</strong>. Sau 2 tuần lặp lại cùng đồ vật thật, phản xạ sẽ tự chạy không cần qua bước dịch tiếng Việt.
+          </p>
+        </article>
+
+        <article class="advice-card">
+          <div class="advice-icon-pill">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+          </div>
+          <h3 style="margin: 0; font-size: 1.25rem;">3. Kiên nhẫn, Tích cực &amp; Học cùng con</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Ở tuổi 47, lợi thế lớn nhất của thầy là sự điềm tĩnh và kỷ luật. Bé Bảo An không cần một giáo sư phát âm như người bản xứ; con chỉ cần người bố ấm áp luôn mỉm cười nói <strong>"Great job!"</strong> và sẵn sàng thử lại cùng con mỗi tối.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Xây dựng riêng cho lộ trình đồng hành tiếng Anh gia đình của thầy Vũ Ngô &amp; bé Ngô Bảo An.</span>
+      <span>Tổng hợp phương pháp giao tiếp gia đình cùng con (Monkey Education, FreeTalk English, TH Lê Đức Thọ) &amp; chuẩn hóa phát âm IPA cốt lõi.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA: 30 DAILY FAMILY PHRASES (5 THEMES x 6 PHRASES)
+       ============================================================ */
+    const THEMES = [
+      { id: `morning`, label: `1. Buổi sáng & Vệ sinh`, shortLabel: `Buổi sáng`, barClass: `pink-fill` },
+      { id: `meal`, label: `2. Bữa ăn gia đình`, shortLabel: `Bữa ăn`, barClass: `sky-fill` },
+      { id: `play`, label: `3. Học tập & Chơi đùa`, shortLabel: `Học & Chơi`, barClass: `grape-fill` },
+      { id: `praise`, label: `4. Khen ngợi & Động viên`, shortLabel: `Khen ngợi`, barClass: `tangerine-fill` },
+      { id: `evening`, label: `5. Nhắc nhở & Buổi tối`, shortLabel: `Buổi tối`, barClass: `pink-fill` }
+    ];
+
+    const PHRASES = [
+      // Theme 1: Morning
+      {
+        id: `m1`, theme: `morning`,
+        en: `Good morning, Bảo An!`,
+        ipa: `/ɡʊd ˈmɔːrnɪŋ/`,
+        vi: `Chào buổi sáng, Bảo An!`,
+        tip: `Nhấn vào âm "mór", giữ giọng ấm áp khi vừa mở cửa phòng con.`
+      },
+      {
+        id: `m2`, theme: `morning`,
+        en: `Wake up, sweetie! Time to get up!`,
+        ipa: `/weɪk ʌp ˈswiːti | taɪm tuː ɡet ʌp/`,
+        vi: `Dậy nào con yêu! Đến giờ thức dậy rồi!`,
+        tip: `Nối âm nhẹ "wake-up" và "get-up", chữ "sweetie" kéo dài âm /iː/.`
+      },
+      {
+        id: `m3`, theme: `morning`,
+        en: `It's time to brush your teeth.`,
+        ipa: `/ɪts taɪm tuː brʌʃ jʊr tiːθ/`,
+        vi: `Đến giờ đánh răng rồi con.`,
+        tip: `Chú ý âm "sh" /ʃ/ chu môi ở "brush" và đặt đầu lưỡi giữa hai răng ở cuối "teeth" /θ/.`
+      },
+      {
+        id: `m4`, theme: `morning`,
+        en: `Let's wash your face.`,
+        ipa: `/lets wɑːʃ jʊr feɪs/`,
+        vi: `Nào mình đi rửa mặt nhé.`,
+        tip: `Âm /ʃ/ ở cuối "wash" và âm /s/ nhẹ ở cuối "face" (không đọc là "phây").`
+      },
+      {
+        id: `m5`, theme: `morning`,
+        en: `Put on your shoes, please.`,
+        ipa: `/pʊt ɑːn jʊr ʃuːz pliːz/`,
+        vi: `Con mang giày vào nhé.`,
+        tip: `Nối "put-on", âm /ʃ/ cong môi ở "shoes" và bật nhẹ âm /z/ cuối.`
+      },
+      {
+        id: `m6`, theme: `morning`,
+        en: `Are you ready?`,
+        ipa: `/ɑːr juː ˈredi/`,
+        vi: `Con sẵn sàng chưa nào?`,
+        tip: `Lên giọng nhẹ ở cuối câu hỏi Yes/No; nhấn âm đầu "ré-đi".`
+      },
+
+      // Theme 2: Meal time
+      {
+        id: `f1`, theme: `meal`,
+        en: `Breakfast is ready!`,
+        ipa: `/ˈbrekfəst ɪz ˈredi/`,
+        vi: `Bữa sáng sẵn sàng rồi! (Thay bằng Lunch / Dinner cho bữa trưa / tối)`,
+        tip: `Chữ "breakfast" đọc là /ˈbrek-fəst/, không đọc là "brếch-phát".`
+      },
+      {
+        id: `f2`, theme: `meal`,
+        en: `Wash your hands first, please.`,
+        ipa: `/wɑːʃ jʊr hændz fɜːrst pliːz/`,
+        vi: `Con rửa tay trước đã nhé.`,
+        tip: `Âm /æ/ ở "hands" mở rộng miệng, âm "first" cong nhẹ lưỡi ở /ɜːr/.`
+      },
+      {
+        id: `f3`, theme: `meal`,
+        en: `What do you want to eat?`,
+        ipa: `/wʌt duː juː wɑːnt tuː iːt/`,
+        vi: `Con muốn ăn món gì nào?`,
+        tip: `Trong giao tiếp tự nhiên, "want to" có thể đọc nối nhẹ, xuống giọng cuối câu hỏi Wh-.`
+      },
+      {
+        id: `f4`, theme: `meal`,
+        en: `Eat slowly, please.`,
+        ipa: `/iːt ˈsləʊli pliːz/`,
+        vi: `Con ăn từ từ thôi nhé.`,
+        tip: `Âm /iː/ kéo dài ở "eat", tránh đọc thành "ít"; âm /əʊ/ tròn môi ở "slowly".`
+      },
+      {
+        id: `f5`, theme: `meal`,
+        en: `Is it delicious?`,
+        ipa: `/ɪz ɪt dɪˈlɪʃəs/`,
+        vi: `Món này có ngon không con?`,
+        tip: `Nhấn trọng âm vào âm tiết thứ 2 "-li-", đọc nhẹ âm đầu "đì-lí-sợt".`
+      },
+      {
+        id: `f6`, theme: `meal`,
+        en: `Are you full?`,
+        ipa: `/ɑːr juː fʊl/`,
+        vi: `Con ăn no chưa?`,
+        tip: `Âm /ʊ/ ngắn ở "full", đầu lưỡi chạm nhẹ lợi trên khi kết thúc chữ L.`
+      },
+
+      // Theme 3: Learning & Playing
+      {
+        id: `p1`, theme: `play`,
+        en: `Let's play together!`,
+        ipa: `/lets pleɪ təˈɡeðər/`,
+        vi: `Hai bố con mình cùng chơi nhé!`,
+        tip: `Nhấn âm 2 "-ge-" ở "together", chú ý âm /ð/ rung cổ họng khi đặt lưỡi giữa răng.`
+      },
+      {
+        id: `p2`, theme: `play`,
+        en: `What are you doing?`,
+        ipa: `/wʌt ɑːr juː ˈduːɪŋ/`,
+        vi: `Con đang làm gì thế?`,
+        tip: `Nối nhẹ "what-are", âm cuối "-ing" /ŋ/ ngân nhẹ qua mũi, không bật chữ G.`
+      },
+      {
+        id: `p3`, theme: `play`,
+        en: `What is this? / What is that?`,
+        ipa: `/wʌt ɪz ðɪs | wʌt ɪz ðæt/`,
+        vi: `Cái này là gì? / Cái kia là gì?`,
+        tip: `Đặt nhẹ đầu lưỡi giữa hai răng cho "this" và "that" để tránh đọc thành "dít / dát".`
+      },
+      {
+        id: `p4`, theme: `play`,
+        en: `Can I help you?`,
+        ipa: `/kæn aɪ help juː/`,
+        vi: `Bố giúp con một tay nhé?`,
+        tip: `Nối "can-I" và bật nhẹ âm /p/ ở cuối "help" trước khi sang "you".`
+      },
+      {
+        id: `p5`, theme: `play`,
+        en: `It's time to read books!`,
+        ipa: `/ɪts taɪm tuː riːd bʊks/`,
+        vi: `Đến giờ đọc sách rồi con ơi!`,
+        tip: `Chữ "read" là /riːd/ (kéo dài), còn "books" có âm /s/ nhẹ ở cuối.`
+      },
+      {
+        id: `p6`, theme: `play`,
+        en: `Let me show you.`,
+        ipa: `/let miː ʃəʊ juː/`,
+        vi: `Để bố chỉ cho con xem nhé.`,
+        tip: `Âm /ʃ/ chu môi nhẹ ở "show", nói chậm rãi khi bố ngồi xuống bên cạnh con.`
+      },
+
+      // Theme 4: Praise & Encouragement
+      {
+        id: `k1`, theme: `praise`,
+        en: `You did a great job!`,
+        ipa: `/juː dɪd ə ɡreɪt dʒɑːb/`,
+        vi: `Con làm tốt lắm!`,
+        tip: `Nối "did-a", nhấn mạnh vào hai chữ "great job" với nét mặt tươi cười.`
+      },
+      {
+        id: `k2`, theme: `praise`,
+        en: `Well done, Bảo An!`,
+        ipa: `/wel dʌn/`,
+        vi: `Giỏi lắm, Bảo An!`,
+        tip: `Âm /ʌ/ ở "done" đọc gọn như chữ "ăn", ngắn và dứt khoát.`
+      },
+      {
+        id: `k3`, theme: `praise`,
+        en: `I'm so proud of you!`,
+        ipa: `/aɪm səʊ praʊd əv juː/`,
+        vi: `Bố rất tự hào về con!`,
+        tip: `Nối âm "proud-of", nhấn chữ "proud" với âm /aʊ/ tròn miệng.`
+      },
+      {
+        id: `k4`, theme: `praise`,
+        en: `Give me five!`,
+        ipa: `/ɡɪv miː faɪv/`,
+        vi: `Đập tay với bố nào!`,
+        tip: `Vừa nói vừa giơ bàn tay lên để tạo phản xạ gắn liền hành động cho bé.`
+      },
+      {
+        id: `k5`, theme: `praise`,
+        en: `Try again, you can do it!`,
+        ipa: `/traɪ əˈɡen | juː kæn duː ɪt/`,
+        vi: `Thử lại nhé, con làm được mà!`,
+        tip: `Nối "try-again" và "do-it", giữ giọng động viên thật nhẹ nhàng.`
+      },
+      {
+        id: `k6`, theme: `praise`,
+        en: `That's very kind of you.`,
+        ipa: `/ðæts ˈveri kaɪnd əv juː/`,
+        vi: `Con thật là tốt bụng / chu đáo.`,
+        tip: `Nối "kind-of", rất hay để khen khi Bảo An chia sẻ đồ chơi hoặc giúp bố.`
+      },
+
+      // Theme 5: Reminders & Evening
+      {
+        id: `e1`, theme: `evening`,
+        en: `Let's clean up your toys.`,
+        ipa: `/lets kliːn ʌp jʊr tɔɪz/`,
+        vi: `Mình cùng dọn đồ chơi gọn gàng nhé.`,
+        tip: `Nối "clean-up", âm /z/ rung nhẹ ở cuối "toys".`
+      },
+      {
+        id: `e2`, theme: `evening`,
+        en: `Please turn off the TV.`,
+        ipa: `/pliːz tɜːrn ɔːf ðə ˌtiːˈviː/`,
+        vi: `Con tắt tivi giúp bố nhé.`,
+        tip: `Nối "turn-off", dùng từ "please" để nhắc con nhẹ nhàng thay vì ra lệnh.`
+      },
+      {
+        id: `e3`, theme: `evening`,
+        en: `It's time to take a bath.`,
+        ipa: `/ɪts taɪm tuː teɪk ə bæθ/`,
+        vi: `Đến giờ đi tắm rồi con.`,
+        tip: `Nối "take-a", thổi nhẹ hơi qua đầu lưỡi ở cuối "bath" /θ/.`
+      },
+      {
+        id: `e4`, theme: `evening`,
+        en: `It's getting late.`,
+        ipa: `/ɪts ˈɡetɪŋ leɪt/`,
+        vi: `Trời muộn rồi đấy con.`,
+        tip: `Nhấn âm "gét", âm /eɪ/ rõ ở "late" (không đọc là "lết").`
+      },
+      {
+        id: `e5`, theme: `evening`,
+        en: `Time for bed, sweetie.`,
+        ipa: `/taɪm fɔːr bed ˈswiːti/`,
+        vi: `Đến giờ đi ngủ rồi con yêu.`,
+        tip: `Âm /e/ ngắn ở "bed", bật nhẹ âm /d/ cuối; hạ tông giọng dịu lại.`
+      },
+      {
+        id: `e6`, theme: `evening`,
+        en: `Good night! Sleep tight!`,
+        ipa: `/ɡʊd naɪt | sliːp taɪt/`,
+        vi: `Chúc con ngủ ngon! Ngủ thật say nhé!`,
+        tip: `Nhịp điệu vần "night - tight" rất vui tai, bé Bảo An sẽ bắt chước rất nhanh.`
+      }
+    ];
+
+    /* ============================================================
+       DATA: 8 CORE IPA SOUNDS FOR VIETNAMESE LEARNERS
+       ============================================================ */
+    const IPA_SOUNDS = [
+      {
+        id: `th-voiceless`,
+        symbol: `/θ/`,
+        label: `Âm "th" thổi hơi`,
+        guide: `Đặt nhẹ đầu lưỡi vào giữa hai hàm răng cửa, thổi một luồng hơi nhẹ ra ngoài (không rung cổ họng, không đọc thành chữ "thờ" hay "tờ" tiếng Việt).`,
+        examples: [
+          { word: `teeth`, ipa: `/tiːθ/`, vi: `răng (brush your teeth)` },
+          { word: `bath`, ipa: `/bæθ/`, vi: `tắm (take a bath)` },
+          { word: `thank`, ipa: `/θæŋk/`, vi: `cảm ơn` }
+        ]
+      },
+      {
+        id: `th-voiced`,
+        symbol: `/ð/`,
+        label: `Âm "th" rung cổ`,
+        guide: `Giữ nguyên vị trí đầu lưỡi giữa hai hàm răng như âm /θ/, nhưng lần này làm rung dây thanh quản ở cổ họng (giống như vừa rung âm "d" vừa thổi nhẹ).`,
+        examples: [
+          { word: `this`, ipa: `/ðɪs/`, vi: `cái này (What is this?)` },
+          { word: `that`, ipa: `/ðæt/`, vi: `cái kia (What is that?)` },
+          { word: `together`, ipa: `/təˈɡeðər/`, vi: `cùng nhau` }
+        ]
+      },
+      {
+        id: `sh-sound`,
+        symbol: `/ʃ/`,
+        label: `Âm "sh" chu môi`,
+        guide: `Chu hai môi tròn nhẹ về phía trước giống như khi ra hiệu "Suỵt!" giữ im lặng, đẩy hơi nhẹ qua kẽ răng.`,
+        examples: [
+          { word: `shoes`, ipa: `/ʃuːz/`, vi: `đôi giày` },
+          { word: `brush`, ipa: `/brʌʃ/`, vi: `chải / đánh răng` },
+          { word: `show`, ipa: `/ʃəʊ/`, vi: `chỉ cho xem` }
+        ]
+      },
+      {
+        id: `ee-long`,
+        symbol: `/iː/`,
+        label: `Nguyên âm "i" dài`,
+        guide: `Kéo nhẹ khóe miệng sang hai bên như đang mỉm cười, kéo dài âm "i" khoảng gấp đôi âm "i" tiếng Việt để phân biệt rõ giữa "eat" (ăn) và "it" (nó).`,
+        examples: [
+          { word: `eat`, ipa: `/iːt/`, vi: `ăn (eat slowly)` },
+          { word: `sweetie`, ipa: `/ˈswiːti/`, vi: `con yêu` },
+          { word: `sleep`, ipa: `/sliːp/`, vi: `ngủ (sleep tight)` }
+        ]
+      },
+      {
+        id: `ae-flat`,
+        symbol: `/æ/`,
+        label: `Âm "e bẹt" mở rộng`,
+        guide: `Hạ hàm dưới xuống thấp hơn chữ "e" một chút, mở rộng miệng giống như chuẩn bị nói chữ "a" nhưng phát ra âm lai giữa "a" và "e".`,
+        examples: [
+          { word: `hands`, ipa: `/hændz/`, vi: `đôi tay` },
+          { word: `bath`, ipa: `/bæθ/`, vi: `tắm bồn` },
+          { word: `can`, ipa: `/kæn/`, vi: `có thể (Can I help?)` }
+        ]
+      },
+      {
+        id: `schwa`,
+        symbol: `/ə/`,
+        label: `Âm "ơ" thả lỏng`,
+        guide: `Đây là âm xuất hiện nhiều nhất trong tiếng Anh. Miệng và lưỡi thả lỏng hoàn toàn, phát ra âm "ơ" thật ngắn, nhẹ và lướt nhanh ở các âm không nhấn.`,
+        examples: [
+          { word: `together`, ipa: `/təˈɡeðər/`, vi: `cùng nhau` },
+          { word: `breakfast`, ipa: `/ˈbrekfəst/`, vi: `bữa sáng` },
+          { word: `delicious`, ipa: `/dɪˈlɪʃəs/`, vi: `ngon miệng` }
+        ]
+      },
+      {
+        id: `dj-sound`,
+        symbol: `/dʒ/`,
+        label: `Âm "j / dʒ" bật mạnh`,
+        guide: `Chu nhẹ môi như âm /ʃ/, nhưng chặn hơi ở vòm miệng trước rồi bật mạnh ra kèm rung cổ họng — nghe chắc chắn ở từ "job".`,
+        examples: [
+          { word: `job`, ipa: `/dʒɑːb/`, vi: `công việc (great job)` },
+          { word: `juice`, ipa: `/dʒuːs/`, vi: `nước ép` },
+          { word: `gentle`, ipa: `/ˈdʒentl/`, vi: `nhẹ nhàng` }
+        ]
+      },
+      {
+        id: `ending-sz`,
+        symbol: `/s - z/`,
+        label: `Âm gió cuối từ`,
+        guide: `Người Việt hay bỏ quên âm cuối. Với danh từ số nhiều hoặc động từ chia ngôi, chỉ cần xì nhẹ /s/ hoặc rung nhẹ /z/ ở đuôi từ là câu nói sang hẳn lên.`,
+        examples: [
+          { word: `books`, ipa: `/bʊks/`, vi: `những cuốn sách` },
+          { word: `toys`, ipa: `/tɔɪz/`, vi: `đồ chơi` },
+          { word: `please`, ipa: `/pliːz/`, vi: `làm ơn / nhé` }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       DATA: 5 ROLE-PLAY SCENARIOS (DAD & BAO AN)
+       ============================================================ */
+    const ROLEPLAY_SCENARIOS = [
+      {
+        title: `Buổi sáng gọi Bảo An thức dậy`,
+        lines: [
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `Good morning, Bảo An! Wake up, sweetie!`, ipa: `/ɡʊd ˈmɔːrnɪŋ | weɪk ʌp ˈswiːti/`, vi: `Chào buổi sáng Bảo An! Dậy nào con yêu!` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `Good morning, Daddy! Five more minutes...`, ipa: `/ɡʊd ˈmɔːrnɪŋ ˈdædi | faɪv mɔːr ˈmɪnɪts/`, vi: `Chào buổi sáng bố! Cho con ngủ thêm 5 phút nữa...` },
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `It's time to brush your teeth and wash your face.`, ipa: `/ɪts taɪm tuː brʌʃ jʊr tiːθ ænd wɑːʃ jʊr feɪs/`, vi: `Đến giờ đánh răng và rửa mặt rồi con.` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `Okay, Daddy! I am ready now.`, ipa: `/əʊˈkeɪ ˈdædi | aɪ æm ˈredi naʊ/`, vi: `Dạ vâng bố! Con sẵn sàng rồi ạ.` }
+        ]
+      },
+      {
+        title: `Bữa ăn gia đình ấm áp`,
+        lines: [
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `Dinner is ready! Wash your hands first, please.`, ipa: `/ˈdɪnər ɪz ˈredi | wɑːʃ jʊr hændz fɜːrst pliːz/`, vi: `Bữa tối xong rồi! Con rửa tay trước nhé.` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `What do we have tonight, Daddy?`, ipa: `/wʌt duː wiː hæv təˈnaɪt ˈdædi/`, vi: `Tối nay nhà mình ăn món gì thế bố?` },
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `Eat slowly, please. Is it delicious?`, ipa: `/iːt ˈsləʊli pliːz | ɪz ɪt dɪˈlɪʃəs/`, vi: `Con ăn từ từ thôi nhé. Có ngon không con?` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `Yes, it is yummy! I am full now.`, ipa: `/jes ɪt ɪz ˈjʌmi | aɪ æm fʊl naʊ/`, vi: `Dạ ngon lắm ạ! Con no rồi ạ.` }
+        ]
+      },
+      {
+        title: `Giờ đọc sách & chơi cùng con`,
+        lines: [
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `Let's play together! What are you doing?`, ipa: `/lets pleɪ təˈɡeðər | wʌt ɑːr juː ˈduːɪŋ/`, vi: `Hai bố con cùng chơi nhé! Con đang làm gì thế?` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `I am drawing a pink house. What is this, Daddy?`, ipa: `/aɪ æm ˈdrɔːɪŋ ə pɪŋk haʊs | wʌt ɪz ðɪs ˈdædi/`, vi: `Con đang vẽ ngôi nhà màu hồng. Cái này là gì vậy bố?` },
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `Can I help you? Let me show you how to color it.`, ipa: `/kæn aɪ help juː | let miː ʃəʊ juː/`, vi: `Bố giúp con nhé? Để bố chỉ cho con cách tô màu nha.` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `Thank you, Daddy! It's time to read books next!`, ipa: `/θæŋk juː ˈdædi | ɪts taɪm tuː riːd bʊks nekst/`, vi: `Con cảm ơn bố! Xong rồi mình đọc sách tiếp bố nhé!` }
+        ]
+      },
+      {
+        title: `Khen ngợi & động viên con`,
+        lines: [
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `Daddy, look! I finished cleaning my desk!`, ipa: `/ˈdædi lʊk | aɪ ˈfɪnɪʃt ˈkliːnɪŋ maɪ desk/`, vi: `Bố ơi nhìn này! Con dọn xong bàn học rồi!` },
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `You did a great job! Give me five!`, ipa: `/juː dɪd ə ɡreɪt dʒɑːb | ɡɪv miː faɪv/`, vi: `Con làm tốt lắm! Đập tay với bố nào!` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `High five! But this puzzle is still hard.`, ipa: `/haɪ faɪv | bʌt ðɪs ˈpʌzl ɪz stɪl hɑːrd/`, vi: `Đập tay! Nhưng bộ ghép hình này vẫn hơi khó ạ.` },
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `Try again, you can do it! I'm so proud of you!`, ipa: `/traɪ əˈɡen | aɪm səʊ praʊd əv juː/`, vi: `Thử lại nhé, con làm được mà! Bố tự hào về con lắm!` }
+        ]
+      },
+      {
+        title: `Nhắc nhở & chúc ngủ ngon`,
+        lines: [
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `Please turn off the TV and clean up your toys.`, ipa: `/pliːz tɜːrn ɔːf ðə ˌtiːˈviː ænd kliːn ʌp jʊr tɔɪz/`, vi: `Con tắt tivi và dọn đồ chơi nhé.` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `Yes, Daddy. Is it getting late?`, ipa: `/jes ˈdædi | ɪz ɪt ˈɡetɪŋ leɪt/`, vi: `Dạ vâng bố. Trời muộn rồi hả bố?` },
+          { speaker: `dad`, name: `Bố (Thầy Vũ)`, en: `Yes, time for bed, sweetie. Good night!`, ipa: `/jes | taɪm fɔːr bed ˈswiːti | ɡʊd naɪt/`, vi: `Ừ, đến giờ đi ngủ rồi con yêu. Chúc con ngủ ngon!` },
+          { speaker: `daughter`, name: `Bé Bảo An`, en: `Good night, Daddy! Sleep tight!`, ipa: `/ɡʊd naɪt ˈdædi | sliːp taɪt/`, vi: `Chúc bố ngủ ngon! Ngủ thật say ạ!` }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE
+       ============================================================ */
+    let appState = {
+      masteredIds: [],
+      routineSteps: [false, false, false],
+      sessions: [],
+      activeStation: 0,
+      selectedIpaId: `th-voiceless`,
+      roleplayScenario: 0,
+      roleplayRole: `dad`
+    };
+
+    let currentThemeFilter = `all`;
+    let currentStatusFilter = `all`;
+    let flippedCardIds = new Set();
+    let allFlipped = false;
+    let roleplayMasked = false;
+
+    // Timer state
+    let timerPresetMin = 15;
+    let timerRemainingSec = 15 * 60;
+    let timerIntervalId = null;
+
+    // Three.js scene state
+    let threeCamera, threeScene, threeRenderer, houseGroup;
+    let stationMeshes = [];
+    let targetYaw = -0.45;
+    let currentYaw = -0.45;
+    let targetPitch = 0.42;
+    let currentPitch = 0.42;
+    let targetCamDist = 11.2;
+    let currentCamDist = 11.2;
+    let isDragging3D = false;
+    let dragMoved = false;
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+    let threeAnimId = null;
+
+    /* ============================================================
+       STATE PERSISTENCE HELPERS
+       ============================================================ */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    function applyLoadedState(loaded) {
+      if (!loaded || typeof loaded !== `object`) return;
+      if (Array.isArray(loaded.masteredIds)) appState.masteredIds = loaded.masteredIds;
+      if (Array.isArray(loaded.routineSteps) && loaded.routineSteps.length === 3) {
+        appState.routineSteps = loaded.routineSteps;
+      }
+      if (Array.isArray(loaded.sessions)) appState.sessions = loaded.sessions;
+      if (typeof loaded.activeStation === `number`) appState.activeStation = loaded.activeStation;
+      if (typeof loaded.selectedIpaId === `string`) appState.selectedIpaId = loaded.selectedIpaId;
+      if (typeof loaded.roleplayScenario === `number`) appState.roleplayScenario = loaded.roleplayScenario;
+      if (typeof loaded.roleplayRole === `string`) appState.roleplayRole = loaded.roleplayRole;
+    }
+
+    /* ============================================================
+       SPEECH SYNTHESIS & AUDIO CHIME
+       ============================================================ */
+    function playWarmChime(freq) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(freq || 523.25, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (e) {
+        // Ignore audio context blocks
+      }
+    }
+
+    function speakText(text, pitchVal, rateVal) {
+      playWarmChime(pitchVal && pitchVal > 1.1 ? 659.25 : 523.25);
+      if (!(`speechSynthesis` in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `en-US`;
+        utter.rate = rateVal || 0.85;
+        utter.pitch = pitchVal || 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find((v) => v.lang && v.lang.startsWith(`en`));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Safe fallback when speech synthesis is unavailable
+      }
+    }
+
+    /* ============================================================
+       NAVIGATION HELPER
+       ============================================================ */
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    /* ============================================================
+       3D SCENE (THREE.JS INTERACTIVE FAMILY HOME ISLAND)
+       ============================================================ */
+    function readCssColorInt(varName, fallbackHex) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      if (val.startsWith(`#`)) return parseInt(val.slice(1), 16);
+      return fallbackHex;
+    }
+
+    function init3DScene() {
+      const container = document.getElementById(`three-stage`);
+      const canvas = document.getElementById(`home-3d-canvas`);
+      if (!container || !canvas || typeof THREE === `undefined`) return;
+
+      const width = container.clientWidth || 640;
+      const height = container.clientHeight || 360;
+
+      try {
+        threeRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      } catch (err) {
+        container.insertAdjacentHTML(`beforeend`, `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--space-lg);text-align:center;color:var(--on-surface-variant);">Mô hình 3D đang dùng chế độ nhẹ — thầy hãy bấm 5 nút chủ đề bên dưới để khám phá các trạm giao tiếp gia đình.</div>`);
+        return;
+      }
+
+      threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      threeRenderer.setSize(width, height, false);
+
+      threeScene = new THREE.Scene();
+      threeCamera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+
+      // Warm lighting
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xf8eef8, 1.05);
+      threeScene.add(hemi);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+      dirLight.position.set(6, 10, 7);
+      threeScene.add(dirLight);
+      const rimLight = new THREE.DirectionalLight(0xf080c0, 0.45);
+      rimLight.position.set(-7, 4, -5);
+      threeScene.add(rimLight);
+
+      const cPink = readCssColorInt(`--primary`, 0xc2207f);
+      const cBubble = readCssColorInt(`--primary-container`, 0xf080c0);
+      const cGrape = readCssColorInt(`--secondary`, 0x7c52aa);
+      const cSky = readCssColorInt(`--tertiary`, 0x0096cc);
+      const cSun = readCssColorInt(`--data-4`, 0xd96a00);
+      const cWhite = 0xffffff;
+      const cCream = 0xfef7ff;
+
+      houseGroup = new THREE.Group();
+      threeScene.add(houseGroup);
+
+      // Base island disc
+      const baseGeo = new THREE.CylinderGeometry(4.4, 4.7, 0.55, 48);
+      const baseMat = new THREE.MeshStandardMaterial({ color: cWhite, roughness: 0.45 });
+      const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+      baseMesh.position.y = -0.35;
+      houseGroup.add(baseMesh);
+
+      const ringGeo = new THREE.TorusGeometry(4.35, 0.12, 16, 64);
+      const ringMat = new THREE.MeshStandardMaterial({ color: cBubble, roughness: 0.35 });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI / 2;
+      ringMesh.position.y = -0.1;
+      houseGroup.add(ringMesh);
+
+      // Cozy Center Family House
+      const wallGeo = new THREE.BoxGeometry(2.2, 1.5, 1.8);
+      const wallMat = new THREE.MeshStandardMaterial({ color: cCream, roughness: 0.5 });
+      const wallMesh = new THREE.Mesh(wallGeo, wallMat);
+      wallMesh.position.y = 0.72;
+      houseGroup.add(wallMesh);
+
+      const roofGeo = new THREE.ConeGeometry(1.85, 1.25, 4);
+      const roofMat = new THREE.MeshStandardMaterial({ color: cPink, roughness: 0.35 });
+      const roofMesh = new THREE.Mesh(roofGeo, roofMat);
+      roofMesh.rotation.y = Math.PI / 4;
+      roofMesh.position.y = 2.08;
+      houseGroup.add(roofMesh);
+
+      const doorGeo = new THREE.BoxGeometry(0.55, 0.88, 0.12);
+      const doorMat = new THREE.MeshStandardMaterial({ color: cGrape, roughness: 0.4 });
+      const doorMesh = new THREE.Mesh(doorGeo, doorMat);
+      doorMesh.position.set(0, 0.42, 0.92);
+      houseGroup.add(doorMesh);
+
+      // Chimney
+      const chimGeo = new THREE.BoxGeometry(0.32, 0.7, 0.32);
+      const chimMat = new THREE.MeshStandardMaterial({ color: cBubble, roughness: 0.4 });
+      const chimMesh = new THREE.Mesh(chimGeo, chimMat);
+      chimMesh.position.set(0.65, 2.05, -0.35);
+      houseGroup.add(chimMesh);
+
+      // 5 Interactive 3D Theme Totems arranged around the home
+      stationMeshes = [];
+      const radius = 3.05;
+      const stationConfigs = [
+        { angle: -Math.PI * 0.4, color: cSun, shape: `sun` },
+        { angle: -Math.PI * 0.05, color: cSky, shape: `cup` },
+        { angle: Math.PI * 0.35, color: cGrape, shape: `blocks` },
+        { angle: Math.PI * 0.78, color: cPink, shape: `star` },
+        { angle: Math.PI * 1.18, color: cBubble, shape: `moon` }
+      ];
+
+      stationConfigs.forEach((cfg, idx) => {
+        const stationGrp = new THREE.Group();
+        stationGrp.position.set(Math.cos(cfg.angle) * radius, 0, Math.sin(cfg.angle) * radius);
+
+        // Pedestal
+        const pedGeo = new THREE.CylinderGeometry(0.55, 0.65, 0.28, 24);
+        const pedMat = new THREE.MeshStandardMaterial({ color: cWhite, roughness: 0.4 });
+        const ped = new THREE.Mesh(pedGeo, pedMat);
+        ped.position.y = 0.08;
+        stationGrp.add(ped);
+
+        // Totem top
+        let totem;
+        const tMat = new THREE.MeshStandardMaterial({ color: cfg.color, roughness: 0.3, metalness: 0.08 });
+        if (cfg.shape === `sun`) {
+          totem = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 24), tMat);
+        } else if (cfg.shape === `cup`) {
+          totem = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.28, 0.65, 20), tMat);
+        } else if (cfg.shape === `blocks`) {
+          totem = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), tMat);
+        } else if (cfg.shape === `star`) {
+          totem = new THREE.Mesh(new THREE.OctahedronGeometry(0.46, 0), tMat);
+        } else {
+          totem = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.13, 14, 28), tMat);
+        }
+        totem.position.y = 0.78;
+        totem.userData.stationIndex = idx;
+        ped.userData.stationIndex = idx;
+        stationGrp.userData.stationIndex = idx;
+        stationGrp.userData.totem = totem;
+        stationGrp.userData.baseY = 0.78;
+
+        stationGrp.add(totem);
+        houseGroup.add(stationGrp);
+        stationMeshes.push(stationGrp);
+      });
+
+      // Pointer drag & click raycast
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      canvas.addEventListener(`pointerdown`, function(e) {
+        isDragging3D = true;
+        dragMoved = false;
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+      });
+
+      window.addEventListener(`pointermove`, function(e) {
+        if (!isDragging3D) return;
+        const dx = e.clientX - prevPointerX;
+        const dy = e.clientY - prevPointerY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+        targetYaw -= dx * 0.009;
+        targetPitch = Math.max(0.18, Math.min(1.05, targetPitch + dy * 0.007));
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+      });
+
+      window.addEventListener(`pointerup`, function(e) {
+        if (!isDragging3D) return;
+        isDragging3D = false;
+        if (!dragMoved && e.target === canvas) {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, threeCamera);
+          const hits = raycaster.intersectObjects(stationMeshes, true);
+          if (hits.length > 0) {
+            let obj = hits[0].object;
+            while (obj && typeof obj.userData.stationIndex !== `number`) {
+              obj = obj.parent;
+            }
+            if (obj && typeof obj.userData.stationIndex === `number`) {
+              focusStation(obj.userData.stationIndex);
+            }
+          }
+        }
+      });
+
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      let t = 0;
+
+      function animate3D() {
+        threeAnimId = requestAnimationFrame(animate3D);
+        t += 0.025;
+
+        currentYaw += (targetYaw - currentYaw) * 0.09;
+        currentPitch += (targetPitch - currentPitch) * 0.09;
+        currentCamDist += (targetCamDist - currentCamDist) * 0.09;
+
+        threeCamera.position.x = currentCamDist * Math.sin(currentYaw) * Math.cos(currentPitch);
+        threeCamera.position.y = currentCamDist * Math.sin(currentPitch) + 0.5;
+        threeCamera.position.z = currentCamDist * Math.cos(currentYaw) * Math.cos(currentPitch);
+        threeCamera.lookAt(0, 0.7, 0);
+
+        stationMeshes.forEach((grp, idx) => {
+          const totem = grp.userData.totem;
+          if (!totem) return;
+          const isActive = idx === appState.activeStation;
+          const bob = prefersReduced ? 0 : Math.sin(t + idx * 1.1) * 0.08;
+          totem.position.y = grp.userData.baseY + (isActive ? 0.22 : 0) + bob;
+          if (!prefersReduced) {
+            totem.rotation.y += isActive ? 0.028 : 0.008;
+          }
+          const s = isActive ? 1.24 : 0.94;
+          totem.scale.lerp(new THREE.Vector3(s, s, s), 0.12);
+        });
+
+        threeRenderer.render(threeScene, threeCamera);
+      }
+
+      if (threeAnimId) cancelAnimationFrame(threeAnimId);
+      animate3D();
+
+      window.addEventListener(`resize`, function() {
+        if (!container || !threeRenderer || !threeCamera) return;
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 360;
+        threeCamera.aspect = w / h;
+        threeCamera.updateProjectionMatrix();
+        threeRenderer.setSize(w, h, false);
+      });
+    }
+
+    function resetCamera3D() {
+      targetYaw = -0.45;
+      targetPitch = 0.42;
+      targetCamDist = 11.2;
+    }
+
+    function focusStation(idx, skipSave) {
+      appState.activeStation = idx;
+      const stationAngles = [-Math.PI * 0.4, -Math.PI * 0.05, Math.PI * 0.35, Math.PI * 0.78, Math.PI * 1.18];
+      targetYaw = Math.PI / 2 - stationAngles[idx];
+      targetPitch = 0.38;
+      targetCamDist = 9.4;
+
+      // Update station chips
+      document.querySelectorAll(`[data-station]`).forEach((btn) => {
+        const bIdx = Number(btn.getAttribute(`data-station`));
+        btn.classList.toggle(`active`, bIdx === idx);
+      });
+
+      updateStationCallout();
+      if (!skipSave) saveState();
+    }
+
+    function updateStationCallout() {
+      const idx = appState.activeStation || 0;
+      const themeObj = THEMES[idx] || THEMES[0];
+      const themePhrases = PHRASES.filter((p) => p.theme === themeObj.id);
+      const sample = themePhrases[1] || themePhrases[0];
+
+      const labelEl = document.getElementById(`callout-theme-label`);
+      const enEl = document.getElementById(`callout-phrase-en`);
+      const ipaEl = document.getElementById(`callout-phrase-ipa`);
+      const viEl = document.getElementById(`callout-phrase-vi`);
+
+      if (labelEl) labelEl.textContent = `Trạm 3D đang chọn · ` + themeObj.shortLabel;
+      if (enEl && sample) enEl.textContent = sample.en;
+      if (ipaEl && sample) ipaEl.textContent = sample.ipa;
+      if (viEl && sample) viEl.textContent = sample.vi;
+    }
+
+    function speakActiveStationPhrase() {
+      const el = document.getElementById(`callout-phrase-en`);
+      if (el) speakText(el.textContent, 1.0, 0.85);
+    }
+
+    function jumpToActiveThemeCards() {
+      const themeObj = THEMES[appState.activeStation || 0];
+      if (themeObj) setThemeFilter(themeObj.id);
+      scrollToSection(`sec-phrases`);
+    }
+
+    /* ============================================================
+       SECTION 1: 30 PHRASE CARDS RENDER & INTERACTION
+       ============================================================ */
+    function setThemeFilter(themeId) {
+      currentThemeFilter = themeId;
+      document.querySelectorAll(`[data-theme-filter]`).forEach((btn) => {
+        btn.classList.toggle(`active`, btn.getAttribute(`data-theme-filter`) === themeId);
+      });
+      renderPhraseGrid();
+    }
+
+    function setStatusFilter(statusVal) {
+      currentStatusFilter = statusVal;
+      document.querySelectorAll(`[data-status-filter]`).forEach((btn) => {
+        btn.classList.toggle(`secondary-active`, btn.getAttribute(`data-status-filter`) === statusVal);
+      });
+      renderPhraseGrid();
+    }
+
+    function toggleCardFlip(phraseId) {
+      if (flippedCardIds.has(phraseId)) {
+        flippedCardIds.delete(phraseId);
+      } else {
+        flippedCardIds.add(phraseId);
+      }
+      const cardEl = document.getElementById(`card-wrap-` + phraseId);
+      if (cardEl) cardEl.classList.toggle(`is-flipped`, flippedCardIds.has(phraseId));
+    }
+
+    function toggleFlipAllCards() {
+      allFlipped = !allFlipped;
+      const visiblePhrases = getFilteredPhrases();
+      visiblePhrases.forEach((p) => {
+        if (allFlipped) flippedCardIds.add(p.id);
+        else flippedCardIds.delete(p.id);
+      });
+      const btn = document.getElementById(`flip-all-btn`);
+      if (btn) {
+        btn.innerHTML = allFlipped
+          ? `<i data-lucide="refresh-cw" aria-hidden="true"></i> Úp tất cả thẻ`
+          : `<i data-lucide="refresh-cw" aria-hidden="true"></i> Lật tất cả thẻ`;
+      }
+      renderPhraseGrid();
+      refreshLucideIcons();
+    }
+
+    function toggleMastered(phraseId, event) {
+      if (event) event.stopPropagation();
+      const idx = appState.masteredIds.indexOf(phraseId);
+      if (idx === -1) {
+        appState.masteredIds.push(phraseId);
+        playWarmChime(698.46);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      saveState();
+      renderPhraseGrid();
+      updateAllProgressMetrics();
+    }
+
+    function speakPhraseById(phraseId, event) {
+      if (event) event.stopPropagation();
+      const p = PHRASES.find((item) => item.id === phraseId);
+      if (p) speakText(p.en, 1.0, 0.85);
+    }
+
+    function getFilteredPhrases() {
+      return PHRASES.filter((p) => {
+        const themeMatch = currentThemeFilter === `all` || p.theme === currentThemeFilter;
+        const isDone = appState.masteredIds.includes(p.id);
+        const statusMatch =
+          currentStatusFilter === `all` ||
+          (currentStatusFilter === `done` && isDone) ||
+          (currentStatusFilter === `todo` && !isDone);
+        return themeMatch && statusMatch;
+      });
+    }
+
+    function renderPhraseGrid() {
+      const grid = document.getElementById(`phrase-grid`);
+      if (!grid) return;
+
+      const list = getFilteredPhrases();
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <strong>Chưa có thẻ nào phù hợp bộ lọc này.</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">Hãy chọn lại "Mọi trạng thái" hoặc chuyển sang chủ đề khác để tiếp tục luyện tập.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const themeObj = THEMES.find((t) => t.id === p.theme) || THEMES[0];
+        const isMastered = appState.masteredIds.includes(p.id);
+        const isFlipped = flippedCardIds.has(p.id);
+
+        return `
+          <div id="card-wrap-${p.id}" class="flip-card-wrap ${isMastered ? `is-mastered` : ``} ${isFlipped ? `is-flipped` : ``}">
+            <div class="flip-card-inner" role="button" tabindex="0" aria-label="Thẻ câu ${p.en}. Bấm để lật xem IPA và nghĩa." onclick="toggleCardFlip('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCardFlip('${p.id}');}">
+              <div class="flip-face flip-face-front">
+                <div class="card-top-meta">
+                  <span class="theme-pill">${themeObj.shortLabel}</span>
+                  ${isMastered ? `<span class="theme-pill mastered-badge">Đã thuộc</span>` : ``}
+                </div>
+                <div>
+                  <div class="phrase-en">${p.en}</div>
+                </div>
+                <div class="card-actions-row">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="speakPhraseById('${p.id}', event)">
+                    <i data-lucide="volume-2" aria-hidden="true"></i>
+                    Nghe đọc
+                  </button>
+                  <span class="flip-cue">
+                    <i data-lucide="rotate-cw" aria-hidden="true"></i>
+                    Lật xem IPA
+                  </span>
+                </div>
+              </div>
+
+              <div class="flip-face flip-face-back">
+                <div class="card-top-meta">
+                  <span class="phrase-ipa-box">${p.ipa}</span>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="speakPhraseById('${p.id}', event)" aria-label="Nghe lại câu ${p.en}">
+                    <i data-lucide="volume-2" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div>
+                  <p class="phrase-vi">${p.vi}</p>
+                  <p class="phrase-tip" style="margin-top: var(--space-xs);">${p.tip}</p>
+                </div>
+                <div class="card-actions-row">
+                  <button type="button" class="btn ${isMastered ? `btn-secondary` : `btn-primary`} btn-sm" onclick="toggleMastered('${p.id}', event)">
+                    <i data-lucide="check" aria-hidden="true"></i>
+                    ${isMastered ? `Đã thuộc (Bấm bỏ)` : `Đánh dấu đã thuộc`}
+                  </button>
+                  <span class="flip-cue">Lật lại</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      refreshLucideIcons();
+    }
+
+    /* ============================================================
+       SECTION 2: IPA SOUND STUDIO
+       ============================================================ */
+    function selectIpaSound(soundId) {
+      appState.selectedIpaId = soundId;
+      saveState();
+      renderIpaStudio();
+    }
+
+    function renderIpaStudio() {
+      const listEl = document.getElementById(`ipa-selector-list`);
+      const detailEl = document.getElementById(`ipa-detail-card`);
+      if (!listEl || !detailEl) return;
+
+      listEl.innerHTML = IPA_SOUNDS.map((s) => {
+        const active = s.id === appState.selectedIpaId;
+        return `
+          <button type="button" class="ipa-sound-btn ${active ? `active` : ``}" onclick="selectIpaSound('${s.id}')">
+            <span class="ipa-sym">${s.symbol}</span>
+            <span class="ipa-name">${s.label}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = IPA_SOUNDS.find((s) => s.id === appState.selectedIpaId) || IPA_SOUNDS[0];
+      detailEl.innerHTML = `
+        <div class="ipa-big-badge">
+          <span>${current.symbol}</span>
+          <span style="font-family: var(--font-headline); font-size: 1.15rem; color: var(--on-surface);">${current.label}</span>
+        </div>
+        <div>
+          <span class="stat-label">Mẹo đặt khẩu hình cho người Việt</span>
+          <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface);">${current.guide}</p>
+        </div>
+        <div>
+          <span class="stat-label" style="margin-bottom: var(--space-sm);">Từ vựng trích từ 30 mẫu câu gia đình (Bấm để nghe)</span>
+          <div class="ipa-examples-row">
+            ${current.examples.map((ex) => `
+              <div class="ipa-example-pill">
+                <strong style="font-size: 1.15rem; color: var(--on-surface);">${ex.word}</strong>
+                <span style="font-family: var(--font-mono); color: var(--primary); font-weight: 700; font-size: 0.9rem;">${ex.ipa}</span>
+                <span style="font-size: 0.85rem; color: var(--on-surface-variant);">${ex.vi}</span>
+                <button type="button" class="btn btn-soft btn-sm" style="margin-top: var(--space-xs);" onclick="speakText('${ex.word}', 1.0, 0.78)">
+                  <i data-lucide="volume-2" aria-hidden="true"></i>
+                  Nghe rõ
+                </button>
+              </div>
+            `).join(``)}
+          </div>
+        </div>
+      `;
+
+      refreshLucideIcons();
+    }
+
+    /* ============================================================
+       SECTION 3: ROLE-PLAY PRACTICE MODE
+       ============================================================ */
+    function selectRoleplayScenario(idx, skipSave) {
+      appState.roleplayScenario = idx;
+      document.querySelectorAll(`[data-rp]`).forEach((btn) => {
+        btn.classList.toggle(`active`, Number(btn.getAttribute(`data-rp`)) === idx);
+      });
+      if (!skipSave) saveState();
+      renderRoleplay();
+    }
+
+    function selectRoleplayRole(role, skipSave) {
+      appState.roleplayRole = role;
+      document.querySelectorAll(`[data-role]`).forEach((btn) => {
+        btn.classList.toggle(`secondary-active`, btn.getAttribute(`data-role`) === role);
+      });
+      if (!skipSave) saveState();
+      renderRoleplay();
+    }
+
+    function speakRoleplayLine(lineIdx) {
+      const scenario = ROLEPLAY_SCENARIOS[appState.roleplayScenario] || ROLEPLAY_SCENARIOS[0];
+      const line = scenario.lines[lineIdx];
+      if (!line) return;
+      const pitch = line.speaker === `daughter` ? 1.25 : 0.95;
+      speakText(line.en, pitch, 0.85);
+    }
+
+    function toggleRoleplayMask() {
+      roleplayMasked = !roleplayMasked;
+      const btn = document.getElementById(`rp-mask-btn`);
+      if (btn) {
+        btn.innerHTML = roleplayMasked
+          ? `<i data-lucide="eye" aria-hidden="true"></i> Hiện lại tiếng Anh`
+          : `<i data-lucide="eye-off" aria-hidden="true"></i> Che tiếng Anh để tự nhớ`;
+      }
+      renderRoleplay();
+      refreshLucideIcons();
+    }
+
+    function revealSingleRoleplayLine(lineIdx) {
+      const el = document.getElementById(`rp-line-text-` + lineIdx);
+      const scenario = ROLEPLAY_SCENARIOS[appState.roleplayScenario] || ROLEPLAY_SCENARIOS[0];
+      const line = scenario.lines[lineIdx];
+      if (!el || !line) return;
+      el.textContent = line.en;
+      el.classList.remove(`is-masked`);
+      speakText(line.en, line.speaker === `daughter` ? 1.25 : 0.95, 0.86);
+    }
+
+    function playFullRoleplay() {
+      const scenario = ROLEPLAY_SCENARIOS[appState.roleplayScenario] || ROLEPLAY_SCENARIOS[0];
+      const statusEl = document.getElementById(`rp-status-msg`);
+      if (!(`speechSynthesis` in window)) {
+        if (statusEl) statusEl.textContent = `Trình duyệt này không hỗ trợ giọng đọc tự động, thầy hãy đọc to từng câu theo phiên âm nhé.`;
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find((v) => v.lang && v.lang.startsWith(`en`));
+
+      scenario.lines.forEach((line) => {
+        const u = new SpeechSynthesisUtterance(line.en);
+        u.lang = `en-US`;
+        u.rate = 0.84;
+        u.pitch = line.speaker === `daughter` ? 1.25 : 0.92;
+        if (enVoice) u.voice = enVoice;
+        window.speechSynthesis.speak(u);
+      });
+      if (statusEl) statusEl.textContent = `Đang phát hội thoại mẫu: ` + scenario.title;
+    }
+
+    function renderRoleplay() {
+      const stream = document.getElementById(`rp-dialogue-stream`);
+      if (!stream) return;
+      const scenario = ROLEPLAY_SCENARIOS[appState.roleplayScenario] || ROLEPLAY_SCENARIOS[0];
+
+      stream.innerHTML = scenario.lines.map((line, idx) => {
+        const isDad = line.speaker === `dad`;
+        const shouldMask = roleplayMasked && (
+          appState.roleplayRole === `both` ||
+          appState.roleplayRole === line.speaker
+        );
+        const pitch = isDad ? 0.95 : 1.25;
+
+        return `
+          <div class="dialogue-bubble ${isDad ? `is-dad` : `is-daughter`}">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);">
+              <span class="speaker-badge ${isDad ? `dad` : `daughter`}">${line.name}</span>
+              <button type="button" class="btn btn-soft btn-sm" onclick="speakRoleplayLine(${idx})">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                Nghe
+              </button>
+            </div>
+            ${shouldMask
+              ? `<p id="rp-line-text-${idx}" class="dialogue-en is-masked">Hãy nhìn nghĩa tiếng Việt bên dưới và tự nói to câu này!</p>
+                 <button type="button" class="btn btn-ghost btn-sm" style="align-self: flex-start;" onclick="revealSingleRoleplayLine(${idx})">Hiện đáp án &amp; nghe mẫu</button>`
+              : `<p id="rp-line-text-${idx}" class="dialogue-en">${line.en}</p>`
+            }
+            <span style="font-family: var(--font-mono); font-size: 0.86rem; color: var(--primary); font-weight: 700;">${line.ipa}</span>
+            <span style="font-size: 0.95rem; color: var(--on-surface-variant);">${line.vi}</span>
+          </div>
+        `;
+      }).join(``);
+
+      refreshLucideIcons();
+    }
+
+    /* ============================================================
+       SECTION 4: ROUTINE TRACKER (15-20 MIN/DAY) & PROGRESS
+       ============================================================ */
+    function formatTimeMMSS(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return String(m).padStart(2, `0`) + `:` + String(s).padStart(2, `0`);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById(`timer-display`);
+      if (el) el.textContent = formatTimeMMSS(timerRemainingSec);
+    }
+
+    function setTimerPreset(minutes) {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+      timerPresetMin = minutes;
+      timerRemainingSec = minutes * 60;
+      const p15 = document.getElementById(`preset-15`);
+      const p20 = document.getElementById(`preset-20`);
+      if (p15) p15.classList.toggle(`active`, minutes === 15);
+      if (p20) p20.classList.toggle(`active`, minutes === 20);
+      const tBtn = document.getElementById(`timer-toggle-btn`);
+      if (tBtn) tBtn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Bắt đầu`;
+      updateTimerDisplay();
+      refreshLucideIcons();
+    }
+
+    function toggleTimer() {
+      const tBtn = document.getElementById(`timer-toggle-btn`);
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+        if (tBtn) tBtn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Tiếp tục`;
+        refreshLucideIcons();
+        return;
+      }
+
+      if (timerRemainingSec <= 0) timerRemainingSec = timerPresetMin * 60;
+      if (tBtn) tBtn.innerHTML = `<i data-lucide="pause" aria-hidden="true"></i> Tạm dừng`;
+      refreshLucideIcons();
+
+      timerIntervalId = setInterval(function() {
+        timerRemainingSec -= 1;
+        updateTimerDisplay();
+        if (timerRemainingSec <= 0) {
+          clearInterval(timerIntervalId);
+          timerIntervalId = null;
+          playWarmChime(783.99);
+          if (tBtn) tBtn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Hoàn thành!`;
+          const fb = document.getElementById(`tracker-feedback`);
+          if (fb) fb.textContent = `Tuyệt vời! Thầy đã hoàn thành trọn vẹn ` + timerPresetMin + ` phút hôm nay!`;
+          refreshLucideIcons();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      setTimerPreset(timerPresetMin);
+    }
+
+    function toggleRoutineStep(stepIdx, checked) {
+      appState.routineSteps[stepIdx] = checked;
+      saveState();
+    }
+
+    function syncRoutineCheckboxes() {
+      for (let i = 0; i < 3; i++) {
+        const chk = document.getElementById(`chk-step-` + (i + 1));
+        if (chk) chk.checked = Boolean(appState.routineSteps[i]);
+      }
+    }
+
+    function logTodaySession() {
+      const completedSteps = appState.routineSteps.filter(Boolean).length;
+      const noteInput = document.getElementById(`daily-note-input`);
+      const fb = document.getElementById(`tracker-feedback`);
+      const noteText = noteInput ? noteInput.value.trim() : ``;
+
+      if (completedSteps === 0 && !noteText) {
+        if (fb) {
+          fb.style.color = `var(--warning)`;
+          fb.textContent = `Hãy tích ít nhất 1 bước hoặc viết ghi chú nhỏ trước khi lưu buổi học nhé.`;
+        }
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString(`vi-VN`, { day: `2-digit`, month: `2-digit`, year: `numeric` });
+
+      appState.sessions.unshift({
+        date: dateStr,
+        minutes: timerPresetMin,
+        stepsDone: completedSteps,
+        note: noteText || `Hoàn thành nhịp luyện tập cùng Bảo An`
+      });
+
+      appState.routineSteps = [false, false, false];
+      syncRoutineCheckboxes();
+      if (noteInput) noteInput.value = ``;
+
+      if (fb) {
+        fb.style.color = `var(--positive)`;
+        fb.textContent = `Đã lưu buổi học ngày ` + dateStr + `! Giữ vững phong độ nhé thầy Vũ.`;
+      }
+
+      playWarmChime(659.25);
+      saveState();
+      updateAllProgressMetrics();
+    }
+
+    function updateAllProgressMetrics() {
+      const masteredCount = appState.masteredIds.length;
+      const sessionsCount = appState.sessions.length;
+      const pct = Math.round((masteredCount / PHRASES.length) * 100);
+
+      const heroMastered = document.getElementById(`hero-mastered-count`);
+      const heroSessions = document.getElementById(`hero-sessions-count`);
+      const heroFill = document.getElementById(`hero-progress-fill`);
+      const totalBadge = document.getElementById(`total-sessions-badge`);
+
+      if (heroMastered) heroMastered.textContent = masteredCount + ` / ` + PHRASES.length;
+      if (heroSessions) heroSessions.textContent = String(sessionsCount);
+      if (heroFill) heroFill.style.width = pct + `%`;
+      if (totalBadge) totalBadge.textContent = sessionsCount + ` buổi`;
+
+      // Theme lollipop bars
+      const barsEl = document.getElementById(`theme-progress-bars`);
+      if (barsEl) {
+        barsEl.innerHTML = THEMES.map((t) => {
+          const totalInTheme = PHRASES.filter((p) => p.theme === t.id).length;
+          const doneInTheme = PHRASES.filter((p) => p.theme === t.id && appState.masteredIds.includes(p.id)).length;
+          const tPct = Math.round((doneInTheme / totalInTheme) * 100);
+          return `
+            <div class="theme-bar-row">
+              <div class="theme-bar-head">
+                <span>${t.shortLabel}</span>
+                <span style="font-variant-numeric: tabular-nums; color: var(--primary);">${doneInTheme}/${totalInTheme} câu</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${t.barClass}" style="width: ${tPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Log feed
+      const feedEl = document.getElementById(`log-feed`);
+      if (feedEl) {
+        if (appState.sessions.length === 0) {
+          feedEl.innerHTML = `
+            <div class="empty-state">
+              <strong>Chưa có buổi học nào được lưu.</strong>
+              <p style="margin: var(--space-xs) 0 0 0;">Hoàn thành các bước bên cạnh rồi bấm "Lưu buổi học hôm nay" để bắt đầu chuỗi thói quen cùng Bảo An.</p>
+            </div>`;
+        } else {
+          feedEl.innerHTML = appState.sessions.map((s) => `
+            <div class="log-entry">
+              <div>
+                <strong style="font-size: 0.92rem;">${s.date} · ${s.minutes} phút</strong>
+                <div class="phrase-tip">${s.note}</div>
+              </div>
+              <span class="theme-pill">${s.stepsDone}/3 bước</span>
+            </div>
+          `).join(``);
+        }
+      }
+
+      // Spaced Repetition preview pills
+      const srEl = document.getElementById(`sr-review-pills`);
+      if (srEl) {
+        const srPool = appState.masteredIds.length > 0
+          ? PHRASES.filter((p) => appState.masteredIds.includes(p.id)).slice(0, 4)
+          : PHRASES.slice(0, 3);
+        srEl.innerHTML = srPool.map((p) => `<span class="sr-pill">${p.en}</span>`).join(``);
+      }
+    }
+
+    function exportProgressCsv() {
+      const rows = [
+        `Ngay,Thoi_luong_phut,Buoc_hoan_thanh,Ghi_chu`
+      ];
+      appState.sessions.forEach((s) => {
+        const safeNote = String(s.note || ``).replace(/"/g, `""`);
+        rows.push(`${s.date},${s.minutes},${s.stepsDone},"${safeNote}"`);
+      });
+      const csvContent = rows.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `nhat_ky_tieng_anh_thay_vu.csv`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i> Bấm lần nữa để xác nhận xóa`;
+        refreshLucideIcons();
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="trash-2" aria-hidden="true"></i> Xóa dữ liệu để học lại`;
+
+      appState.masteredIds = [];
+      appState.routineSteps = [false, false, false];
+      appState.sessions = [];
+      flippedCardIds.clear();
+      syncRoutineCheckboxes();
+      saveState();
+      renderPhraseGrid();
+      updateAllProgressMetrics();
+      const fb = document.getElementById(`tracker-feedback`);
+      if (fb) fb.textContent = `Đã đặt lại toàn bộ tiến độ về trạng thái ban đầu.`;
+      refreshLucideIcons();
+    }
+
+    function refreshLucideIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ============================================================
+       BOOTSTRAP & INIT
+       ============================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          applyLoadedState(saved);
+        }
+      } catch (err) {
+        // Proceed with defaults if no saved state
+      }
+
+      init3DScene();
+      focusStation(appState.activeStation || 0, true);
+      renderPhraseGrid();
+      renderIpaStudio();
+      selectRoleplayScenario(appState.roleplayScenario || 0, true);
+      selectRoleplayRole(appState.roleplayRole || `dad`, true);
+      syncRoutineCheckboxes();
+      updateTimerDisplay();
+      updateAllProgressMetrics();
+      refreshLucideIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
